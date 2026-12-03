@@ -1,28 +1,203 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SELVA</title>
-<style>
-*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-html,body{width:100%;height:100%;overflow:hidden;background:#000}
-body{display:flex;align-items:center;justify-content:center}
-#logoVideo{width:100%;height:100%;object-fit:contain;background:#000}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#050505">
+  <title>SELVA — Build in Silence</title>
+
+  <style>
+    :root {
+      color-scheme: dark;
+      --silver: #e9edf2;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      overflow: hidden;
+      background: #050505;
+    }
+
+    body {
+      display: grid;
+      place-items: center;
+      color: var(--silver);
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    .intro {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      display: grid;
+      place-items: center;
+      isolation: isolate;
+      background:
+        radial-gradient(
+          ellipse at 50% 46%,
+          #24272b 0,
+          #101113 27%,
+          #080909 58%,
+          #030303 100%
+        );
+    }
+
+    .intro::before,
+    .intro::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+
+    .intro::before {
+      opacity: .16;
+      background-image:
+        linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px);
+      background-size: 72px 72px;
+      mask-image: radial-gradient(
+        ellipse at center,
+        #000 10%,
+        transparent 75%
+      );
+    }
+
+    .intro::after {
+      background: radial-gradient(
+        ellipse at center,
+        transparent 25%,
+        rgba(0,0,0,.72) 100%
+      );
+    }
+
+    .stage {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      padding: 20px;
+      text-align: center;
+      animation: stageIn 1.2s cubic-bezier(.2,.8,.2,1) both;
+    }
+
+    .logo-animation {
+      display: block;
+      width: min(439px, 82vw);
+      height: auto;
+      margin: 0 auto;
+      object-fit: contain;
+      filter: drop-shadow(0 0 35px rgba(220,225,235,.18));
+      animation: logoReveal 1.5s ease both;
+    }
+
+    .rule {
+      width: 90px;
+      height: 1px;
+      margin: 28px auto 0;
+      background: linear-gradient(
+        90deg,
+        transparent,
+        #e7ebf0,
+        transparent
+      );
+      animation: rule 2s ease both;
+    }
+
+    .micro {
+      margin-top: 20px;
+      color: #626970;
+      font-size: 9px;
+      letter-spacing: .35em;
+    }
+
+    @keyframes stageIn {
+      from {
+        opacity: 0;
+        transform: translateY(18px) scale(.97);
+        filter: blur(8px);
+      }
+
+      to {
+        opacity: 1;
+        transform: none;
+        filter: blur(0);
+      }
+    }
+
+    @keyframes logoReveal {
+      from {
+        opacity: 0;
+        transform: scale(.94);
+        filter: blur(10px);
+      }
+
+      to {
+        opacity: 1;
+        transform: scale(1);
+        filter: blur(0);
+      }
+    }
+
+    @keyframes rule {
+      from {
+        width: 0;
+        opacity: 0;
+      }
+
+      to {
+        width: 90px;
+        opacity: 1;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .logo-animation {
+        width: min(360px, 88vw);
+      }
+
+      .micro {
+        font-size: 8px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+      }
+    }
+  </style>
 </head>
+
 <body>
-<video id="logoVideo" autoplay muted playsinline preload="auto" poster="assets/selva_logo.png">
-<source src="assets/selva_logo.mp4" type="video/mp4">
-</video>
+<main class="intro" aria-label="SELVA animated logo">
+  <div class="stage">
+
+    <img
+            class="logo-animation"
+            src="assert/SELVALOGO.gif"
+            alt="SELVA animated logo"
+    >
+
+    <div class="rule"></div>
+    <div class="micro">INDEPENDENT DIGITAL STUDIO</div>
+
+  </div>
+</main>
+
 <script>
-const video=document.getElementById('logoVideo');
-let moved=false;
-function next(){if(moved)return;moved=true;window.location.replace('welcome.html');}
-video.addEventListener('ended',next);
-video.addEventListener('error',next);
-video.addEventListener('loadeddata',()=>{const p=video.play();if(p)p.catch(()=>{});});
-setTimeout(next,30000);
+  window.setTimeout(() => {
+    window.location.replace("welcome.html");
+  }, 4200);
 </script>
 </body>
 </html>

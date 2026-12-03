@@ -2,442 +2,284 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#090914">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#050505">
+  <meta name="description" content="Welcome to SELVA — independent digital creations.">
+  <title>SELVA — Welcome</title>
 
-    <title>SELVA WEB | Welcome</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --white: #f1f3f5;
+      --silver: #aeb4bc;
+      --dim: #747b83;
+      --line: #ffffff20;
+    }
 
-    <style>
-        :root {
-            --bg: #090914;
-            --purple: #8b5cf6;
-            --blue: #42b8ff;
-            --white: #f5f5ff;
-        }
+    * {
+      box-sizing: border-box;
+    }
 
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+    html, body {
+      margin: 0;
+      min-height: 100%;
+      background: #050505;
+      color: var(--white);
+    }
 
-        html, body {
-            width: 100%;
-            height: 100%;
-            overflow: hidden;
-        }
+    body {
+      font-family: "DM Sans", sans-serif;
+      overflow: hidden;
+    }
 
-        body {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            background: var(--bg);
-            color: var(--white);
-            font-family: 'Inter', sans-serif;
-        }
+    .scene {
+      min-height: 100svh;
+      position: relative;
+      display: grid;
+      place-items: center;
+      isolation: isolate;
+      padding: 28px;
+      background:
+        radial-gradient(
+          ellipse at 50% 42%,
+          #25282c 0,
+          #111315 32%,
+          #080909 67%,
+          #030303 100%
+        );
+    }
 
-        /* BACKGROUND */
+    .scene::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background-image:
+        linear-gradient(#ffffff08 1px, transparent 1px),
+        linear-gradient(90deg, #ffffff08 1px, transparent 1px);
+      background-size: 68px 68px;
+      mask-image: radial-gradient(
+        ellipse at center,
+        #000 0,
+        transparent 78%
+      );
+    }
 
-        .background {
-            position: fixed;
-            inset: 0;
-            background:
-                linear-gradient(120deg,
-                rgba(9,9,20,.94),
-                rgba(12,10,29,.78),
-                rgba(9,9,20,.94)),
-                url('assets/anime_bg.png') center/cover no-repeat;
-            animation: backgroundZoom 12s ease-in-out infinite alternate;
-        }
+    .scene::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background: radial-gradient(
+        ellipse at center,
+        transparent 30%,
+        #000b 100%
+      );
+    }
 
-        .background::after {
-            content: "";
-            position: absolute;
-            inset: 0;
-            background:
-                radial-gradient(circle at 20% 30%, #8b5cf633, transparent 35%),
-                radial-gradient(circle at 80% 70%, #42b8ff2b, transparent 35%);
-        }
+    .corner {
+      position: absolute;
+      color: #777e86;
+      font-size: 9px;
+      letter-spacing: .25em;
+      text-transform: uppercase;
+    }
 
-        /* LIGHT EFFECTS */
+    .corner.top {
+      top: 34px;
+      left: 40px;
+    }
 
-        .glow {
-            position: absolute;
-            width: 300px;
-            height: 300px;
-            border-radius: 50%;
-            filter: blur(100px);
-            opacity: .45;
-            animation: float 7s ease-in-out infinite alternate;
-        }
+    .corner.bottom {
+      bottom: 34px;
+      right: 40px;
+    }
 
-        .glow-one {
-            background: var(--purple);
-            top: -100px;
-            left: -100px;
-        }
+    .welcome {
+      width: min(900px, 100%);
+      text-align: center;
+      animation: reveal 1.2s cubic-bezier(.2,.8,.2,1) both;
+    }
 
-        .glow-two {
-            background: var(--blue);
-            bottom: -120px;
-            right: -80px;
-            animation-delay: 2s;
-        }
+    .logo-image {
+      display: block;
+      width: min(560px, 88vw);
+      height: auto;
+      margin: 0 auto 25px;
+      object-fit: contain;
+      filter: drop-shadow(0 0 30px rgba(220,225,235,.16));
+    }
 
-        /* PARTICLES */
+    h1 {
+      font: 300 clamp(39px, 8vw, 82px)/1.12 Manrope, sans-serif;
+      letter-spacing: -.055em;
+      margin: 30px 0 0;
+    }
 
-        .particles {
-            position: fixed;
-            inset: 0;
-            pointer-events: none;
-            overflow: hidden;
-        }
+    h1 span {
+      display: block;
+      color: #8f969e;
+    }
 
-        .particle {
-            position: absolute;
-            width: 3px;
-            height: 3px;
-            border-radius: 50%;
-            background: #b99aff;
-            box-shadow: 0 0 12px #a77aff;
-            animation: rise linear infinite;
-        }
+    .lead {
+      max-width: 520px;
+      margin: 22px auto 0;
+      color: #a3a9b0;
+      font-size: 14px;
+      line-height: 1.9;
+    }
 
-        /* MAIN */
+    .line {
+      height: 1px;
+      width: min(390px, 70%);
+      margin: 35px auto;
+      background: linear-gradient(
+        90deg,
+        transparent,
+        #d5d9de66,
+        transparent
+      );
+    }
 
-        .welcome {
-            position: relative;
-            z-index: 2;
-            width: 90%;
-            max-width: 650px;
-            text-align: center;
-            animation: enter 1.2s cubic-bezier(.2,.8,.2,1) both;
-        }
+    .enter {
+      display: inline-flex;
+      align-items: center;
+      gap: 24px;
+      margin-top: 5px;
+      padding: 16px 23px;
+      border: 1px solid #e7ebf044;
+      color: #f2f4f6;
+      text-decoration: none;
+      font-size: 10px;
+      letter-spacing: .25em;
+      text-transform: uppercase;
+      transition:
+        background .3s,
+        border-color .3s,
+        transform .3s;
+    }
 
-        /* LOGO */
+    .enter:hover {
+      background: #ffffff12;
+      border-color: #fff9;
+      transform: translateY(-3px);
+    }
 
-        .logo {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            gap: 13px;
-            margin-bottom: 55px;
-            animation: logoReveal 1.2s ease both;
-        }
+    .enter i {
+      font-style: normal;
+      font-size: 17px;
+      color: #b9c0c8;
+    }
 
-        .logo-icon {
-            width: 54px;
-            height: 54px;
-            display: grid;
-            place-items: center;
-            border-radius: 17px;
-            background: linear-gradient(135deg, var(--purple), var(--blue));
-            box-shadow: 0 0 35px #8b5cf655;
-            font: 800 28px 'Outfit';
-            animation: logoPulse 3s ease-in-out infinite;
-        }
+    .footnote {
+      margin-top: 34px;
+      color: #5e656c;
+      font-size: 9px;
+      letter-spacing: .25em;
+    }
 
-        .logo-text {
-            font: 800 22px 'Outfit';
-            letter-spacing: 3px;
-        }
+    @keyframes reveal {
+      from {
+        opacity: 0;
+        transform: translateY(22px);
+        filter: blur(8px);
+      }
 
-        .logo-text span {
-            color: #a99aff;
-            margin-left: 5px;
-            font-weight: 500;
-        }
+      to {
+        opacity: 1;
+        transform: none;
+        filter: blur(0);
+      }
+    }
 
-        /* WELCOME TEXT */
+    @media (max-width: 600px) {
+      .corner.top {
+        left: 20px;
+        top: 22px;
+      }
 
-        .eyebrow {
-            color: #b8a7ff;
-            font-size: 10px;
-            font-weight: 800;
-            letter-spacing: 5px;
-            margin-bottom: 23px;
-            animation: fadeUp 1s .3s both;
-        }
+      .corner.bottom {
+        right: 20px;
+        bottom: 22px;
+      }
 
-        h1 {
-            font: 800 clamp(55px, 12vw, 105px)/1 'Outfit', sans-serif;
-            letter-spacing: -4px;
-            color: #fff;
-            text-shadow: 0 0 40px #9b78ff55;
-            animation: titleReveal 1.3s .2s both;
-        }
+      .logo-image {
+        width: min(460px, 90vw);
+        margin-bottom: 20px;
+      }
 
-        h1 span {
-            display: block;
-            background: linear-gradient(90deg, #b18aff, #69caff, #b18aff);
-            background-size: 200% auto;
-            background-clip: text;
-            -webkit-background-clip: text;
-            color: transparent;
-            animation: gradientMove 4s linear infinite;
-        }
+      h1 {
+        margin-top: 25px;
+      }
 
-        .description {
-            margin-top: 24px;
-            color: #aaaac3;
-            font-size: 13px;
-            letter-spacing: 1px;
-            line-height: 1.8;
-            animation: fadeUp 1s .6s both;
-        }
+      .lead {
+        font-size: 13px;
+      }
+    }
 
-        /* DIVIDER */
+    @media (max-height: 700px) {
+      body {
+        overflow-y: auto;
+      }
 
-        .divider {
-            width: 0;
-            height: 2px;
-            margin: 32px auto;
-            background: linear-gradient(90deg, var(--purple), var(--blue));
-            box-shadow: 0 0 20px #8b5cf6;
-            animation: lineExpand 1.3s .7s forwards;
-        }
+      .scene {
+        min-height: 700px;
+      }
 
-        /* LOADING */
+      .logo-image {
+        width: min(400px, 75vw);
+      }
+    }
 
-        .loading-text {
-            color: #a5a5bd;
-            font-size: 10px;
-            letter-spacing: 3px;
-            margin-bottom: 14px;
-        }
-
-        .progress {
-            width: min(300px, 75%);
-            height: 4px;
-            margin: auto;
-            overflow: hidden;
-            border-radius: 10px;
-            background: #ffffff16;
-        }
-
-        .progress-bar {
-            height: 100%;
-            width: 0;
-            border-radius: 10px;
-            background: linear-gradient(90deg, var(--purple), var(--blue));
-            box-shadow: 0 0 15px var(--purple);
-            animation: loading 3.6s linear forwards;
-        }
-
-        .footer {
-            margin-top: 30px;
-            color: #777791;
-            font-size: 9px;
-            letter-spacing: 2px;
-        }
-
-        /* SKIP */
-
-        .skip {
-            position: fixed;
-            z-index: 5;
-            right: 28px;
-            bottom: 25px;
-            padding: 11px 18px;
-            border: 1px solid #a38aff55;
-            border-radius: 9px;
-            background: #17172bcc;
-            color: #e5ddff;
-            font-size: 10px;
-            font-weight: 700;
-            letter-spacing: 1px;
-            cursor: pointer;
-            transition: .3s;
-        }
-
-        .skip:hover {
-            background: #8b5cf6;
-            transform: translateY(-3px);
-        }
-
-        /* ANIMATIONS */
-
-        @keyframes enter {
-            from { opacity: 0; transform: translateY(35px) scale(.96); }
-            to { opacity: 1; transform: translateY(0) scale(1); }
-        }
-
-        @keyframes logoReveal {
-            from { opacity: 0; transform: translateY(-20px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        @keyframes titleReveal {
-            from { opacity: 0; transform: scale(.8); filter: blur(12px); }
-            to { opacity: 1; transform: scale(1); filter: blur(0); }
-        }
-
-        @keyframes fadeUp {
-            from { opacity: 0; transform: translateY(20px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        @keyframes logoPulse {
-            0%, 100% { box-shadow: 0 0 20px #8b5cf633; }
-            50% { box-shadow: 0 0 40px #42b8ff88; }
-        }
-
-        @keyframes gradientMove {
-            to { background-position: 200% center; }
-        }
-
-        @keyframes lineExpand {
-            to { width: min(350px, 75%); }
-        }
-
-        @keyframes loading {
-            to { width: 100%; }
-        }
-
-        @keyframes float {
-            from { transform: translate(0, 0); }
-            to { transform: translate(70px, 50px); }
-        }
-
-        @keyframes rise {
-            from { transform: translateY(110vh); opacity: 0; }
-            20% { opacity: .8; }
-            80% { opacity: .8; }
-            to { transform: translateY(-10vh); opacity: 0; }
-        }
-
-        @keyframes backgroundZoom {
-            from { transform: scale(1); }
-            to { transform: scale(1.12); }
-        }
-
-        /* MOBILE */
-
-        @media(max-width: 600px) {
-            .logo { margin-bottom: 45px; }
-            .logo-icon { width: 46px; height: 46px; }
-            .logo-text { font-size: 18px; }
-            h1 { letter-spacing: -2px; }
-            .eyebrow { font-size: 9px; letter-spacing: 3px; }
-            .description { font-size: 11px; }
-            .skip { right: 15px; bottom: 15px; }
-        }
-
-        /* REDUCED MOTION */
-
-        @media(prefers-reduced-motion: reduce) {
-            *, *::before, *::after {
-                animation-duration: .01ms !important;
-                animation-iteration-count: 1 !important;
-            }
-        }
-    </style>
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        animation-duration: .01ms !important;
+        transition: none !important;
+      }
+    }
+  </style>
 </head>
 
 <body>
+<main class="scene">
 
-<div class="background">
-    <div class="glow glow-one"></div>
-    <div class="glow glow-two"></div>
-</div>
+  <div class="corner top">SELVA / DIGITAL STUDIO</div>
+  <div class="corner bottom">EST. IN CURIOSITY</div>
 
-<div class="particles" id="particles"></div>
+  <section class="welcome">
 
-<main class="welcome">
-
-    <div class="logo">
-        <div class="logo-icon">S</div>
-        <div class="logo-text">
-            SELVA<span>WEB</span>
-        </div>
-    </div>
-
-    <div class="eyebrow">
-        ✦ YOUR DIGITAL UNIVERSE ✦
-    </div>
+    <img
+            class="logo-image"
+            src="assert/selvalogo.png"
+            alt="SELVA — Build in silence. Create with purpose."
+    >
 
     <h1>
-        WELCOME
-        <span>TO SELVA</span>
+      Quiet ideas.
+      <span>Bold creations.</span>
     </h1>
 
-    <p class="description">
-        Discover games, Android apps and creative projects.<br>
-        Your next adventure starts here.
+    <p class="lead">
+      A personal space for independent apps, experiments and digital
+      experiences — crafted with intent, built one idea at a time.
     </p>
 
-    <div class="divider"></div>
+    <div class="line"></div>
 
-    <div class="loading-text" id="loadingText">
-        PREPARING YOUR EXPERIENCE...
-    </div>
+    <a class="enter" href="home.html">
+      Enter the studio
+      <i>↗</i>
+    </a>
 
-    <div class="progress">
-        <div class="progress-bar"></div>
-    </div>
+    <div class="footnote">WELCOME TO MY DIGITAL WORLD</div>
 
-    <div class="footer">
-        DESIGNED WITH PASSION · © SELVA WEB
-    </div>
-
+  </section>
 </main>
-
-<button class="skip" onclick="goHome()">SKIP INTRO ↗</button>
-
-<script>
-
-    /* PARTICLES */
-
-    const particleArea = document.getElementById("particles");
-
-    for (let i = 0; i < 35; i++) {
-
-        const particle = document.createElement("span");
-
-        particle.className = "particle";
-
-        particle.style.left = Math.random() * 100 + "%";
-        particle.style.animationDuration = (5 + Math.random() * 8) + "s";
-        particle.style.animationDelay = (Math.random() * 8) + "s";
-
-        particleArea.appendChild(particle);
-    }
-
-    /* PAGE TRANSITION */
-
-    let redirected = false;
-
-    function goHome() {
-
-        if (redirected) return;
-
-        redirected = true;
-
-        document.body.style.transition = "opacity .65s ease";
-        document.body.style.opacity = "0";
-
-        setTimeout(() => {
-            window.location.replace("home.html");
-        }, 650);
-    }
-
-    /* AUTO ENTER */
-
-    setTimeout(() => {
-
-        document.getElementById("loadingText").textContent =
-            "WELCOME TO SELVA WEB";
-
-    }, 2800);
-
-    setTimeout(goHome, 4000);
-
-</script>
-
 </body>
 </html>
