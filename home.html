@@ -494,6 +494,11 @@
         animation-duration: .01ms !important;
       }
     }
+    .footer-contact { display:flex; flex-direction:column; gap:7px; min-width:170px; letter-spacing:.04em; text-transform:none; }
+    .footer-contact strong { color:#aeb5bf; font-size:9px; letter-spacing:.16em; margin-bottom:3px; }
+    .footer-contact a { color:#a0a8b3; text-decoration:none; transition:color .2s; }
+    .footer-contact a:hover { color:#fff; }
+    @media (max-width:800px) { .footer-contact { width:100%; } }
   </style>
 </head>
 
@@ -667,6 +672,14 @@
     <span>© SELVA</span>
     <span>BUILD IN SILENCE. CREATE WITH PURPOSE.</span>
     <span>MADE INDEPENDENTLY</span>
+    <div class="footer-contact">
+      <strong>CONTACT / SUPPORT</strong>
+      <a href="https://github.com/selvarajann66">GitHub Profile</a>
+      <a href="https://github.com/selvarajann66/selvaweb/issues">Website Feedback</a>
+      <a href="https://github.com/selvarajann66/DoodleJumpAstro/issues">Doodle Jump Astro Support</a>
+      <a href="https://github.com/selvarajann66/music-website/issues">Music Support</a>
+      <a href="https://github.com/selvarajann66/personalvault_website/issues">Personal Vault Support</a>
+    </div>
   </footer>
 
 </div>
