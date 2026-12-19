@@ -16,9 +16,10 @@ A minimal, matte-black and silver personal technology brand website.
 
 Keep both logo files in the `assert` folder. Their filenames and locations must remain unchanged.
 
-## Doodle Jump Astro game
+## Doodle Jump Astro projects
 
-- Doodle Jump Astro (play): https://selvarajann66.github.io/doodlejumpastro-webgame/
+- Original project website: https://selvarajann66.github.io/doodlejumpastro_web/
+- Browser game: https://selvarajann66.github.io/doodlejumpastro-webgame/
 - Source repository: https://github.com/selvarajann66/doodlejumpastro-webgame
 
 Add future app/project website URLs as additional project cards in `home.html`.
