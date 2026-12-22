@@ -499,6 +499,35 @@
     .footer-contact a { color:#a0a8b3; text-decoration:none; transition:color .2s; }
     .footer-contact a:hover { color:#fff; }
     @media (max-width:800px) { .footer-contact { width:100%; } }
+
+
+    /* White editorial system shared with welcome.html */
+    :root { --white:#080808; --silver:#777; --muted:#777; --line:#00000024; }
+    body,.page { background:#fff !important; color:#080808; }
+    .page { background:radial-gradient(ellipse at 76% 16%,#f3f3f3 0,#fff 48%,#fff 100%) !important; }
+    .page::before { background-image:linear-gradient(#00000008 1px,transparent 1px),linear-gradient(90deg,#00000008 1px,transparent 1px); mask-image:radial-gradient(ellipse at 72% 25%,#000 0,transparent 72%); }
+    .page::after { background:linear-gradient(90deg,#ffffff 0%,transparent 58%,#ffffff55 100%); }
+    header { border-bottom-color:#00000018; }
+    .brand,.project,.project-name,.project-icon { color:#080808; }
+    .brand-mark { border-color:#00000055; background:linear-gradient(145deg,#111,#777); background-clip:text; }
+    .header-note,.section-kicker,.section-note,.project-type,.project-desc,.visual-label,.meta { color:#777; }
+    h1 span { color:#a3a3a3; }
+    .intro { color:#686868; }
+    .primary { border-color:#080808; background:#080808; color:#fff; }
+    .primary span { color:#fff; }
+    .primary:hover { background:#303030; border-color:#303030; }
+    .halo { border-color:#00000020; box-shadow:0 0 100px #00000008,inset 0 0 70px #00000005; }
+    .halo::before,.halo::after { border-color:#00000016; }
+    .projects { border-top-color:#00000020; }
+    .project { border-color:#00000024; background:linear-gradient(110deg,#00000004,#00000001); }
+    .project:hover { border-color:#080808; background:#00000006; }
+    .project-icon { border-color:#00000035; }
+    .project-arrow { color:#080808; }
+    footer { border-top-color:#00000020; color:#777; }
+    .footer-contact strong,.footer-contact a { color:#333; }
+    .footer-contact a:hover { color:#000; }
+    .home-logo { filter:drop-shadow(0 20px 45px rgba(0,0,0,.10)); object-fit:contain; }
+
   </style>
 </head>
 
@@ -551,11 +580,7 @@
       <div class="visual">
         <div class="halo"></div>
 
-        <img
-                class="home-logo"
-                src="assert/selvalogo.png"
-                alt="SELVA — Build in silence. Create with purpose."
-        >
+        <video class="home-logo" autoplay muted loop playsinline preload="metadata" poster="assert/selvalogo.png" aria-label="Animated SELVA logo"><source src="assets/selva_logo.mp4" type="video/mp4"><img src="assert/selvalogo.png" alt="SELVA logo"></video>
 
         <div class="visual-label">
           SELVA / PERSONAL TECH BRAND

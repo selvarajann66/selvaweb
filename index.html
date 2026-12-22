@@ -192,11 +192,15 @@
 <main class="intro" aria-label="SELVA animated logo">
   <div class="stage">
 
-    <img
+    <video
             class="logo-animation"
-            src="assert/SELVALOGO.gif"
-            alt="SELVA animated logo"
-    >
+            src="assets/selva_logo.mp4"
+            autoplay
+            muted
+            playsinline
+            preload="auto"
+            aria-label="SELVA animated logo"
+    ></video>
 
     <div class="rule"></div>
     <div class="micro">INDEPENDENT DIGITAL STUDIO</div>
@@ -207,7 +211,7 @@
 <script>
   window.setTimeout(() => {
     window.location.replace("welcome.html");
-  }, 4200);
+  }, 5600);
 </script>
 </body>
 </html>
