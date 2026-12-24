@@ -104,23 +104,9 @@
     </footer>
   </div>
   <script>
-    (() => {
-      const year = document.getElementById('year');
-      if (year) year.textContent = new Date().getFullYear();
-      const link = document.getElementById('enterStudio');
-      if (!link) return;
-      let navigating = false;
-      link.addEventListener('click', event => {
-        if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-        if (navigating) { event.preventDefault(); return; }
-        navigating = true;
-        link.setAttribute('aria-busy', 'true');
-      });
-      window.addEventListener('pageshow', () => {
-        navigating = false;
-        link.removeAttribute('aria-busy');
-      });
-    })();
+    // Keep the CTA as a normal link so it can be activated every time.
+    const year = document.getElementById('year');
+    if (year) year.textContent = new Date().getFullYear();
   </script>
 </body>
 </html>
