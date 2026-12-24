@@ -1,714 +1,165 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-
-  <!-- Google Tag Manager -->
-  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PD34NP2N"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-  </script>
-  <!-- End Google Tag Manager -->
-
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#050505">
-  <meta name="description" content="SELVA — independent apps and digital creations.">
-  <title>SELVA — Digital Studio</title>
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-
-  <style>
-    :root {
-      --white: #f1f3f5;
-      --silver: #aeb4bc;
-      --muted: #858c94;
-      --line: #ffffff20;
-    }
-
-    * {
-      box-sizing: border-box;
-    }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
-    body {
-      margin: 0;
-      background: #050505;
-      color: var(--white);
-      font-family: "DM Sans", sans-serif;
-      min-height: 100vh;
-    }
-
-    .page {
-      position: relative;
-      isolation: isolate;
-      min-height: 100vh;
-      overflow: hidden;
-      background:
-        radial-gradient(
-          ellipse at 74% 20%,
-          #292d31 0,
-          #111315 26%,
-          #080909 62%,
-          #030303 100%
-        );
-    }
-
-    .page::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      z-index: -1;
-      background-image:
-        linear-gradient(#ffffff08 1px, transparent 1px),
-        linear-gradient(90deg, #ffffff08 1px, transparent 1px);
-      background-size: 68px 68px;
-      mask-image: radial-gradient(
-        ellipse at 70% 25%,
-        #000 0,
-        transparent 70%
-      );
-    }
-
-    .page::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      z-index: -1;
-      background: linear-gradient(
-        90deg,
-        #050505 0%,
-        transparent 55%,
-        #05050555 100%
-      );
-      pointer-events: none;
-    }
-
-    header {
-      height: 88px;
-      max-width: 1240px;
-      margin: auto;
-      padding: 0 42px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      border-bottom: 1px solid #ffffff12;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 13px;
-      color: var(--white);
-      text-decoration: none;
-      font: 700 15px Manrope, sans-serif;
-      letter-spacing: .32em;
-    }
-
-    .brand-mark {
-      width: 34px;
-      height: 34px;
-      border: 1px solid #ffffff55;
-      border-radius: 50%;
-      display: grid;
-      place-items: center;
-      font: 300 22px Manrope;
-      background: linear-gradient(145deg, #f8fafc, #747b84);
-      background-clip: text;
-      color: transparent;
-    }
-
-    .header-note {
-      color: #777e86;
-      font-size: 9px;
-      letter-spacing: .25em;
-    }
-
-    main {
-      max-width: 1240px;
-      margin: auto;
-      padding: 0 42px;
-    }
-
-    .hero {
-      min-height: 590px;
-      display: grid;
-      grid-template-columns: 1.1fr .9fr;
-      align-items: center;
-      gap: 45px;
-      padding: 70px 0 54px;
-    }
-
-    .kicker {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      color: #aeb5bd;
-      font-size: 10px;
-      letter-spacing: .3em;
-      text-transform: uppercase;
-    }
-
-    .kicker::before {
-      content: "";
-      width: 34px;
-      height: 1px;
-      background: #d7dce2;
-    }
-
-    h1 {
-      font: 300 clamp(58px, 8vw, 108px)/.98 Manrope, sans-serif;
-      letter-spacing: -.075em;
-      margin: 32px 0 25px;
-    }
-
-    h1 span {
-      display: block;
-      color: #8c949d;
-    }
-
-    .intro {
-      max-width: 500px;
-      color: #a5abb2;
-      font-size: 15px;
-      line-height: 1.9;
-    }
-
-    .hero-bottom {
-      display: flex;
-      align-items: center;
-      gap: 20px;
-      margin-top: 38px;
-    }
-
-    .primary {
-      display: inline-flex;
-      align-items: center;
-      gap: 30px;
-      padding: 17px 21px;
-      border: 1px solid #e6ebf04d;
-      color: #f4f6f8;
-      text-decoration: none;
-      font-size: 10px;
-      letter-spacing: .22em;
-      text-transform: uppercase;
-      transition: .3s;
-    }
-
-    .primary:hover {
-      background: #ffffff12;
-      border-color: #fff;
-      transform: translateY(-3px);
-    }
-
-    .primary span {
-      font-size: 17px;
-      color: #c6cbd1;
-    }
-
-    .meta {
-      color: #676e76;
-      font-size: 9px;
-      letter-spacing: .22em;
-      text-transform: uppercase;
-    }
-
-    .visual {
-      min-height: 410px;
-      position: relative;
-      display: grid;
-      place-items: center;
-    }
-
-    .halo {
-      position: absolute;
-      width: min(370px, 80vw);
-      aspect-ratio: 1;
-      border: 1px solid #ffffff20;
-      border-radius: 50%;
-      box-shadow:
-        0 0 100px #d9e0e50b,
-        inset 0 0 70px #ffffff08;
-    }
-
-    .halo::before,
-    .halo::after {
-      content: "";
-      position: absolute;
-      border: 1px solid #ffffff16;
-      border-radius: 50%;
-      inset: 12%;
-    }
-
-    .halo::after {
-      inset: 26%;
-    }
-
-    .home-logo {
-      position: relative;
-      z-index: 1;
-      display: block;
-      width: min(540px, 100%);
-      height: auto;
-      object-fit: contain;
-      filter: drop-shadow(0 20px 45px rgba(255,255,255,.12));
-      animation: logoIn 1.4s cubic-bezier(.2,.8,.2,1) both;
-    }
-
-    .visual-label {
-      position: absolute;
-      bottom: 24px;
-      right: 10px;
-      color: #687079;
-      font-size: 9px;
-      letter-spacing: .28em;
-    }
-
-    .projects {
-      padding: 45px 0 90px;
-      border-top: 1px solid #ffffff18;
-    }
-
-    .section-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: end;
-      gap: 20px;
-      margin-bottom: 25px;
-    }
-
-    .section-kicker {
-      color: #9299a1;
-      font-size: 9px;
-      letter-spacing: .3em;
-      text-transform: uppercase;
-    }
-
-    h2 {
-      font: 400 clamp(29px, 4vw, 43px) Manrope, sans-serif;
-      letter-spacing: -.04em;
-      margin: 12px 0 0;
-    }
-
-    .section-note {
-      color: #777e86;
-      font-size: 11px;
-      letter-spacing: .08em;
-    }
-
-    .project {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 24px;
-      padding: 27px 28px;
-      border: 1px solid #ffffff24;
-      background: linear-gradient(110deg, #ffffff0a, #ffffff03);
-      text-decoration: none;
-      color: inherit;
-      transition:
-        transform .3s,
-        border-color .3s,
-        background .3s;
-    }
-
-    .project:hover {
-      transform: translateY(-4px);
-      border-color: #ffffff70;
-      background: #ffffff0d;
-    }
-
-    .project-left {
-      display: flex;
-      align-items: center;
-      gap: 22px;
-    }
-
-    .project-icon {
-      width: 58px;
-      height: 58px;
-      border: 1px solid #ffffff35;
-      display: grid;
-      place-items: center;
-      color: #d8dde2;
-      font: 300 26px Manrope;
-    }
-
-    .project-type {
-      color: #89919a;
-      font-size: 9px;
-      letter-spacing: .24em;
-      text-transform: uppercase;
-    }
-
-    .project-name {
-      font: 500 22px Manrope;
-      margin-top: 7px;
-    }
-
-    .project-desc {
-      color: #9299a1;
-      font-size: 12px;
-      margin-top: 5px;
-    }
-
-    .project-arrow {
-      font-size: 25px;
-      color: #c3c9cf;
-    }
-
-    footer {
-      max-width: 1240px;
-      margin: auto;
-      padding: 24px 42px 35px;
-      display: flex;
-      justify-content: space-between;
-      gap: 20px;
-      border-top: 1px solid #ffffff12;
-      color: #656c74;
-      font-size: 9px;
-      letter-spacing: .17em;
-      text-transform: uppercase;
-    }
-
-    @keyframes logoIn {
-      from {
-        opacity: 0;
-        transform: translateY(18px) scale(.96);
-        filter: blur(8px);
-      }
-
-      to {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-        filter: blur(0);
-      }
-    }
-
-    @media (max-width: 800px) {
-      header {
-        padding: 0 22px;
-      }
-
-      .header-note {
-        display: none;
-      }
-
-      main {
-        padding: 0 22px;
-      }
-
-      .hero {
-        grid-template-columns: 1fr;
-        gap: 0;
-        padding: 70px 0 40px;
-      }
-
-      .hero-copy {
-        position: relative;
-        z-index: 2;
-      }
-
-      .visual {
-        min-height: 260px;
-        margin-top: 10px;
-      }
-
-      .home-logo {
-        width: min(460px, 100%);
-      }
-
-      .halo {
-        width: 260px;
-      }
-
-      .visual-label {
-        right: 10%;
-        bottom: 10px;
-      }
-
-      .section-head {
-        align-items: start;
-        flex-direction: column;
-      }
-
-      .project {
-        padding: 20px;
-      }
-
-      .project-desc {
-        max-width: 230px;
-        line-height: 1.5;
-      }
-
-      footer {
-        padding: 22px;
-        flex-wrap: wrap;
-      }
-    }
-
-    @media (max-width: 420px) {
-      h1 {
-        font-size: 56px;
-      }
-
-      .hero {
-        padding-top: 55px;
-      }
-
-      .project-left {
-        gap: 14px;
-      }
-
-      .project-icon {
-        width: 48px;
-        height: 48px;
-      }
-
-      .project-name {
-        font-size: 18px;
-      }
-
-      .project-desc {
-        font-size: 11px;
-      }
-
-      .project {
-        padding: 16px;
-      }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      *,
-      *::before,
-      *::after {
-        scroll-behavior: auto !important;
-        transition: none !important;
-        animation-duration: .01ms !important;
-      }
-    }
-    .footer-contact { display:flex; flex-direction:column; gap:7px; min-width:170px; letter-spacing:.04em; text-transform:none; }
-    .footer-contact strong { color:#aeb5bf; font-size:9px; letter-spacing:.16em; margin-bottom:3px; }
-    .footer-contact a { color:#a0a8b3; text-decoration:none; transition:color .2s; }
-    .footer-contact a:hover { color:#fff; }
-    @media (max-width:800px) { .footer-contact { width:100%; } }
-
-
-    /* White editorial system shared with welcome.html */
-    :root { --white:#080808; --silver:#777; --muted:#777; --line:#00000024; }
-    body,.page { background:#fff !important; color:#080808; }
-    .page { background:radial-gradient(ellipse at 76% 16%,#f3f3f3 0,#fff 48%,#fff 100%) !important; }
-    .page::before { background-image:linear-gradient(#00000008 1px,transparent 1px),linear-gradient(90deg,#00000008 1px,transparent 1px); mask-image:radial-gradient(ellipse at 72% 25%,#000 0,transparent 72%); }
-    .page::after { background:linear-gradient(90deg,#ffffff 0%,transparent 58%,#ffffff55 100%); }
-    header { border-bottom-color:#00000018; }
-    .brand,.project,.project-name,.project-icon { color:#080808; }
-    .brand-mark { border-color:#00000055; background:linear-gradient(145deg,#111,#777); background-clip:text; }
-    .header-note,.section-kicker,.section-note,.project-type,.project-desc,.visual-label,.meta { color:#777; }
-    h1 span { color:#a3a3a3; }
-    .intro { color:#686868; }
-    .primary { border-color:#080808; background:#080808; color:#fff; }
-    .primary span { color:#fff; }
-    .primary:hover { background:#303030; border-color:#303030; }
-    .halo { border-color:#00000020; box-shadow:0 0 100px #00000008,inset 0 0 70px #00000005; }
-    .halo::before,.halo::after { border-color:#00000016; }
-    .projects { border-top-color:#00000020; }
-    .project { border-color:#00000024; background:linear-gradient(110deg,#00000004,#00000001); }
-    .project:hover { border-color:#080808; background:#00000006; }
-    .project-icon { border-color:#00000035; }
-    .project-arrow { color:#080808; }
-    footer { border-top-color:#00000020; color:#777; }
-    .footer-contact strong,.footer-contact a { color:#333; }
-    .footer-contact a:hover { color:#000; }
-    .home-logo { filter:drop-shadow(0 20px 45px rgba(0,0,0,.10)); object-fit:contain; }
-
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#030405">
+<meta name="description" content="SELVA — independent digital studio. Websites, apps and games.">
+<title>SELVA — Digital Studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&family=Space+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#16002d;--panel:#26004b;--pink:#ff4fca;--cyan:#42f5ff;--yellow:#fff36a;--white:#fff8ff;--muted:#d2b9e8;--edge:#ff9be8}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:18px}
+body{margin:0;background-color:var(--bg);background-image:radial-gradient(#ffffff36 1px,transparent 1px),linear-gradient(135deg,#190035,#080021 65%,#260044);background-size:22px 22px,100% 100%;color:var(--white);font-family:"Space Grotesk",sans-serif;overflow-x:hidden}
+a{color:inherit}
+.wrap{width:min(100% - 24px,1040px);margin:auto}
+header{padding:16px 0 12px}
+.brandbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px;border:3px ridge var(--edge);background:#18002feF;box-shadow:5px 5px 0 #000}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:18px "Press Start 2P",monospace;letter-spacing:-2px}
+.logo-mark{display:grid;place-items:center;width:38px;height:38px;background:linear-gradient(145deg,var(--yellow),var(--pink));color:#24003d;border:3px outset #fff;border-radius:4px}
+nav{display:flex;gap:8px;flex-wrap:wrap}
+nav a,.retro-btn{display:inline-block;padding:10px 12px;background:linear-gradient(#fff,var(--cyan));color:#17002b;border:3px outset #fff;text-decoration:none;font-weight:700;font-size:11px;letter-spacing:.06em;box-shadow:2px 2px 0 #000}
+nav a:active,.retro-btn:active{border-style:inset;transform:translate(2px,2px);box-shadow:none}
+.hero{margin:12px 0 18px;padding:clamp(22px,6vw,54px) clamp(16px,5vw,42px);border:4px ridge var(--cyan);background:linear-gradient(145deg,#39005eF2,#13002df2);box-shadow:7px 7px 0 #000;position:relative;overflow:hidden}
+.hero:after{content:"✦  ✧  ✦";position:absolute;right:10px;top:10px;color:var(--yellow);font-size:25px;letter-spacing:10px;opacity:.8}
+.kicker{font:12px "Press Start 2P",monospace;color:var(--yellow);line-height:1.9}
+h1{font:clamp(34px,9vw,76px)/1.2 "Press Start 2P",monospace;letter-spacing:-.09em;margin:28px 0 18px;text-shadow:4px 4px 0 #ff36bc,8px 8px 0 #13001f;overflow-wrap:anywhere}
+h1 span{color:var(--cyan)}
+.hero p{max-width:610px;color:var(--muted);font-size:16px;line-height:1.7}
+.actions{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:25px}
+.retro-btn{font:11px "Press Start 2P",monospace;padding:15px 13px;background:linear-gradient(#fff88c,#ffb5ec);line-height:1.8}
+.text-link{color:var(--cyan);font-weight:700;font-size:13px}
+.stamp{display:inline-block;margin-top:26px;padding:8px 10px;border:2px dashed var(--pink);color:var(--pink);font:10px "Press Start 2P",monospace;transform:rotate(-2deg)}
+.marquee{margin:16px 0;padding:11px 0;overflow:hidden;white-space:nowrap;background:var(--yellow);color:#210039;border:3px ridge #fff;font:13px "Press Start 2P",monospace}
+.marquee span{display:inline-block;padding-left:100%;animation:scroll 22s linear infinite}
+.panel{margin:18px 0;padding:20px;border:3px ridge var(--pink);background:#20003feF;box-shadow:5px 5px 0 #000}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.tag{color:var(--yellow);font:10px "Press Start 2P",monospace;line-height:1.8}
+h2{font:clamp(20px,5vw,30px) "Press Start 2P",monospace;line-height:1.5;margin:10px 0}
+.section-head p,.panel-intro{color:var(--muted);font-size:13px;line-height:1.7;margin:0}
+.projects{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.project{display:block;min-width:0;padding:14px;text-decoration:none;border:3px outset #bca1e6;background:linear-gradient(145deg,#38005c,#16002f);box-shadow:3px 3px 0 #000;transition:transform .15s,border-color .15s}
+.project:hover{transform:translateY(-3px);border-color:var(--cyan)}
+.preview{height:112px;display:grid;place-items:center;margin-bottom:12px;border:2px inset #bba1d9;background:repeating-linear-gradient(0deg,#16002d 0 9px,#210044 9px 18px);font:30px "Press Start 2P",monospace;color:var(--cyan);text-shadow:3px 3px var(--pink)}
+.art-game{color:#c3aaff}.art-music{color:#ff8be1}.art-vault{color:#8affc4}
+.project small{color:var(--yellow);font:9px "Press Start 2P",monospace;line-height:1.8}
+.project h3{font:14px "Press Start 2P",monospace;line-height:1.7;margin:9px 0}
+.project p{color:var(--muted);font-size:12px;line-height:1.6;margin:0}
+.skills{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px}
+.skill{padding:15px 12px;border:2px dashed #a77bce;background:#18002f;text-align:center}
+.skill b{display:block;color:var(--cyan);font:10px "Press Start 2P",monospace;line-height:1.8}
+.skill span{display:block;color:var(--muted);font-size:12px;line-height:1.5;margin-top:8px}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:15px}
+.step{padding:13px 10px;border:2px ridge #a77bce;background:#17002d}
+.step b{color:var(--yellow);font:9px "Press Start 2P",monospace;line-height:1.8}
+.step span{display:block;margin-top:8px;font-size:12px;color:var(--muted)}
+.contact{border-color:var(--cyan);text-align:center;padding:28px 16px}
+.contact p{color:var(--muted);line-height:1.7}
+footer{padding:20px 4px 34px;text-align:center;color:#c6a9dc;font-size:11px;line-height:2}
+footer a{color:var(--cyan)}
+@keyframes scroll{to{transform:translateX(-100%)}}
+@media(max-width:620px){
+ .wrap{width:min(100% - 18px,520px)}header{padding-top:9px}
+ .brandbar{padding:9px;align-items:center}.logo{font-size:12px}.logo-mark{width:32px;height:32px}
+ nav{gap:5px}nav a{font-size:10px;padding:8px}
+ .hero{padding:30px 17px;margin-top:9px}.kicker{font-size:9px}h1{font-size:clamp(29px,9.5vw,48px);margin:23px 0 15px}
+ .hero p{font-size:14px}.retro-btn{font-size:9px;padding:12px 10px}.panel{padding:15px;margin:14px 0}
+ .projects{grid-template-columns:1fr}.project{padding:12px}.preview{height:100px}
+ .skills{grid-template-columns:1fr}.skill{text-align:left}.steps{grid-template-columns:1fr 1fr}
+ .tag{font-size:9px}h2{font-size:20px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}.marquee span{padding-left:0}}
+:root{--bg:#030405;--panel:#090c0f;--pink:#fff;--cyan:#dffaff;--yellow:#fff;--white:#f7fbff;--muted:#aab7c0;--edge:#d9f7ff}
+body{background:#030405;background-image:radial-gradient(ellipse at 50% 12%,#17313b 0,transparent 42%),radial-gradient(ellipse at 85% 55%,#101d25 0,transparent 38%);color:#f7fbff;font-family:Arial,Helvetica,sans-serif}
+.brandbar{border:1px solid #ffffff35;background:#080b0dcc;backdrop-filter:blur(18px);box-shadow:0 10px 40px #000;border-radius:16px;padding:12px 15px}
+.logo{font:700 17px/1 Arial,sans-serif;letter-spacing:.22em}.logo-mark{border:1px solid #fff8;border-radius:50%;background:radial-gradient(circle at 35% 25%,#fff,#8cabb5 45%,#172b35 75%);color:#061016;box-shadow:0 0 22px #baf4ff66}
+nav a{background:#ffffff0a;color:#eafaff;border:1px solid #ffffff30;border-radius:30px;box-shadow:none;font-size:10px;letter-spacing:.12em}
+.hero{isolation:isolate;margin:16px 0 22px;min-height:440px;display:flex;flex-direction:column;justify-content:center;padding:clamp(28px,7vw,76px);border:1px solid #c9f5ff45;border-radius:28px;background:linear-gradient(125deg,#0b141bdf,#030608f2 68%);box-shadow:inset 0 1px #ffffff18,0 24px 80px #000;overflow:hidden}
+.hero:before{content:"";position:absolute;z-index:-1;width:min(76vw,560px);height:min(76vw,560px);right:-9%;top:50%;transform:translateY(-50%);border-radius:44% 56% 58% 42%/43% 42% 58% 57%;background:radial-gradient(ellipse at 32% 28%,#fff 0,#c8f8ff 5%,#6dd6ed 12%,#1c6278 24%,#0b2532 42%,#071016 62%,transparent 72%);filter:blur(1px);opacity:.72;animation:liquid 12s ease-in-out infinite alternate;box-shadow:inset -25px -30px 55px #000b,0 0 85px #71eaff30}
+.hero:after{content:"";position:absolute;z-index:-1;right:3%;top:12%;width:min(62vw,430px);height:min(62vw,430px);border:1px solid #dffaff55;border-radius:50%;box-shadow:0 0 35px #a9f3ff35,inset 0 0 35px #a9f3ff20;animation:orbit 18s linear infinite}
+.kicker,.tag{font:600 10px/1.8 Arial,sans-serif;letter-spacing:.24em;color:#b9f4ff}
+h1{font:800 clamp(42px,10vw,90px)/.98 Arial,sans-serif;letter-spacing:-.075em;margin:26px 0 20px;text-shadow:0 0 28px #b9f5ff55;max-width:680px}h1 span{color:#d9faff;text-shadow:0 0 18px #a5efff,0 0 55px #69dfff88}
+.hero p{max-width:510px;color:#c3d0d8;font-size:16px;line-height:1.8}.actions{gap:18px}.retro-btn{font:700 11px/1.4 Arial,sans-serif;letter-spacing:.15em;padding:15px 19px;color:#061015;background:linear-gradient(120deg,#fff,#b9f4ff 55%,#e9ffff);border:1px solid #fff;border-radius:40px;box-shadow:0 0 25px #9ceeff55,0 8px 28px #0008;transition:.25s}.retro-btn:hover{transform:translateY(-3px);box-shadow:0 0 40px #9ceeff99,0 12px 32px #0009}.text-link{color:#d7faff;font-size:13px}.stamp{border:1px solid #baf3ff66;border-radius:30px;color:#d8faff;font:600 9px Arial,sans-serif;letter-spacing:.16em;transform:none;padding:9px 13px;width:max-content}
+.marquee{border:0;border-top:1px solid #ffffff22;border-bottom:1px solid #ffffff22;background:transparent;color:#c9f5ff;font:600 10px Arial,sans-serif;letter-spacing:.22em;padding:15px 0}
+.panel{border:1px solid #ffffff20;border-radius:22px;background:linear-gradient(145deg,#10171cdd,#070a0def);box-shadow:inset 0 1px #ffffff10,0 20px 60px #0008;padding:clamp(18px,4vw,30px)}
+h2{font:700 clamp(22px,5vw,34px)/1.2 Arial,sans-serif;letter-spacing:-.045em;margin:10px 0 15px}.section-head p,.panel-intro{color:#aabac3}.projects{gap:14px}.project{border:1px solid #ffffff20;border-radius:17px;background:linear-gradient(145deg,#15212a,#080c10);box-shadow:inset 0 1px #ffffff12,0 12px 30px #0008;padding:16px;transition:transform .25s,border-color .25s,box-shadow .25s}.project:hover{transform:translateY(-5px);border-color:#b9f4ff99;box-shadow:0 0 28px #80eaff22,0 18px 35px #0009}.preview{height:125px;border:1px solid #b9f4ff30;border-radius:12px;background:radial-gradient(ellipse at 50% 35%,#a8efff55,transparent 30%),linear-gradient(145deg,#152a35,#060a0e);font:700 20px Arial,sans-serif;letter-spacing:.12em;color:#e6fbff;text-shadow:0 0 18px #9beaff}.project small{font:600 9px Arial,sans-serif;letter-spacing:.16em;color:#aeeeff}.project h3{font:700 16px Arial,sans-serif;letter-spacing:-.02em}.project p{color:#aabac3}.skill,.step{border:1px solid #ffffff20;border-radius:14px;background:#0a1116;text-align:left}.skill b,.step b{font:700 10px Arial,sans-serif;letter-spacing:.14em;color:#c7f6ff}.skill span,.step span{color:#aabac3}.contact{border-color:#a9efff55;background:radial-gradient(ellipse at 50% 0,#17313b,#080c10 68%);text-align:center}.contact p{color:#b8c7cf}footer{color:#82939d}footer a{color:#c9f5ff}
+@keyframes liquid{0%{border-radius:44% 56% 58% 42%/43% 42% 58% 57%;transform:translateY(-50%) rotate(-8deg) scale(.96)}100%{border-radius:58% 42% 39% 61%/52% 58% 42% 48%;transform:translateY(-50%) rotate(9deg) scale(1.06)}}@keyframes orbit{to{transform:rotate(360deg)}}
+@media(max-width:620px){.hero{min-height:470px;padding:28px 19px;border-radius:22px}.hero:before{width:86vw;height:86vw;right:-28%;top:73%;opacity:.58}.hero:after{width:72vw;height:72vw;right:-18%;top:48%}h1{font-size:clamp(42px,12vw,62px);max-width:100%}.hero p{font-size:14px;max-width:95%}.brandbar{border-radius:13px}.logo{font-size:13px}.panel{border-radius:18px}.preview{height:105px}}
+@media(prefers-reduced-motion:reduce){.hero:before,.hero:after{animation:none}}
+/* MANGA INK ART DIRECTION */
+body{background:#f4f4f1;color:#090a0b;background-image:radial-gradient(#111 0.7px,transparent .8px),linear-gradient(115deg,#f7f7f4,#dedfdd 55%,#fff);background-size:5px 5px,100% 100%;font-family:Arial,Helvetica,sans-serif}
+.brandbar{background:#fff;border:3px solid #090a0b;border-radius:3px;box-shadow:6px 6px 0 #090a0b;backdrop-filter:none}.logo{color:#08090a;font-weight:900;letter-spacing:.16em}.logo-mark{background:#08090a;color:#fff;border:2px solid #08090a;border-radius:0;box-shadow:3px 3px 0 #999}
+nav a{background:#fff;color:#090a0b;border:2px solid #090a0b;border-radius:0;box-shadow:3px 3px 0 #090a0b;font-weight:900}
+.hero{background:#fff;color:#08090a;border:3px solid #08090a;border-radius:0;box-shadow:9px 9px 0 #08090a;isolation:isolate;min-height:470px}
+.hero:before{width:min(70vw,520px);height:min(70vw,520px);right:-8%;top:52%;opacity:.4;filter:grayscale(1) contrast(1.35);background:radial-gradient(ellipse at 34% 25%,#fff 0,#e6e6e6 10%,#777 20%,#333 35%,#111 48%,transparent 69%);border:2px solid #111;box-shadow:inset -22px -25px 40px #000,0 0 0 7px #fff,0 0 0 10px #111;animation:liquid 14s ease-in-out infinite alternate}
+.hero:after{content:"✦  ドン!  ✦";z-index:-1;top:8%;right:4%;width:auto;height:auto;border:0;border-radius:0;box-shadow:none;color:#111;font:900 clamp(23px,6vw,48px)/1 Arial,sans-serif;letter-spacing:.06em;transform:rotate(9deg);text-shadow:3px 3px 0 #fff,-2px -2px 0 #fff}
+.kicker,.tag{color:#111;font-weight:900;letter-spacing:.2em;text-transform:uppercase}
+h1{color:#08090a;font-weight:1000;text-shadow:3px 3px 0 #fff,6px 6px 0 #bbb,-1px -1px 0 #111;letter-spacing:-.08em}h1 span{color:#fff;background:#08090a;padding:0 .1em;text-shadow:2px 2px 0 #555;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.hero p{color:#222;font-weight:600}.retro-btn{background:#08090a;color:#fff;border:2px solid #08090a;border-radius:0;box-shadow:5px 5px 0 #aaa;font-weight:900}.retro-btn:hover{background:#fff;color:#08090a;box-shadow:5px 5px 0 #08090a}.text-link{color:#111;font-weight:900}.stamp{color:#111;border:2px solid #111;border-radius:0;font-weight:900;background:#fff}
+.marquee{background:#08090a;color:#fff;border:0;font-weight:900;letter-spacing:.2em}
+.panel{background:#fff;color:#08090a;border:3px solid #08090a;border-radius:0;box-shadow:7px 7px 0 #aaa}
+h2{color:#08090a;font-weight:1000;text-transform:uppercase;letter-spacing:-.06em}.section-head p,.panel-intro{color:#333;font-weight:600}
+.project{background:#fff;color:#08090a;border:2px solid #08090a;border-radius:0;box-shadow:4px 4px 0 #aaa}.project:hover{border-color:#08090a;box-shadow:7px 7px 0 #08090a;transform:translate(-2px,-2px)}.preview{border:2px solid #08090a;border-radius:0;background:radial-gradient(#111 1px,transparent 1.5px),repeating-linear-gradient(135deg,#eee 0 6px,#fff 6px 12px);background-size:5px 5px,auto;color:#08090a;text-shadow:2px 2px #fff;font-weight:1000}.project small{color:#111;font-weight:900}.project h3{color:#08090a;font-weight:1000}.project p{color:#333}
+.skill,.step{background:#f2f2ef;border:2px solid #08090a;border-radius:0;box-shadow:3px 3px 0 #aaa}.skill b,.step b{color:#08090a;font-weight:1000}.skill span,.step span{color:#333}.contact{background:repeating-linear-gradient(135deg,#fff 0 9px,#f0f0ed 9px 18px);border:3px solid #08090a}.contact p{color:#222}footer{color:#333;font-weight:700}footer a{color:#08090a}
+@media(max-width:620px){.hero{min-height:480px}.hero:before{width:90vw;height:90vw;right:-28%;top:76%;opacity:.32}.hero:after{top:5%;right:4%;font-size:25px}.panel{box-shadow:5px 5px 0 #aaa}.brandbar{box-shadow:4px 4px 0 #08090a}}
+
+/* Black liquid-water glow button inspired by welcome page */
+.retro-btn{position:relative;isolation:isolate;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;min-height:58px;padding:16px 28px;color:#f7fbff!important;background:radial-gradient(130% 170% at 22% 8%,#30383d 0%,#11171b 38%,#030506 82%)!important;border:1px solid rgba(235,249,255,.72)!important;border-radius:999px!important;box-shadow:0 0 0 2px rgba(235,249,255,.18),0 0 18px rgba(210,240,255,.48),0 0 42px rgba(165,220,255,.25),0 12px 28px #0009,inset 0 2px 5px rgba(255,255,255,.22),inset 0 -8px 15px #000!important;text-shadow:0 0 9px rgba(225,246,255,.8);letter-spacing:.12em;transform:translateZ(0);transition:transform .22s ease,box-shadow .22s ease,filter .22s ease}
+.retro-btn:before{content:"";position:absolute;z-index:-1;inset:-70% -30%;background:linear-gradient(112deg,transparent 38%,rgba(255,255,255,.12) 45%,#fff 50%,rgba(175,230,255,.62) 54%,transparent 62%);transform:translateX(-65%) rotate(8deg);animation:venomSheen 3.8s ease-in-out infinite;pointer-events:none;filter:blur(1px)}
+.retro-btn:after{content:"";position:absolute;inset:-2px;border:1px solid rgba(245,252,255,.78);border-radius:inherit;box-shadow:inset 0 1px 5px rgba(255,255,255,.22),inset 0 -5px 12px rgba(150,205,235,.2),0 0 8px rgba(225,246,255,.5);pointer-events:none}
+.retro-btn:hover{color:#fff!important;transform:translateY(-2px) scale(1.015);filter:brightness(1.12);box-shadow:0 0 0 2px rgba(235,249,255,.3),0 0 25px rgba(225,246,255,.7),0 0 62px rgba(155,215,255,.42),0 16px 34px #000a,inset 0 2px 6px rgba(255,255,255,.25)!important}
+.retro-btn:active{transform:translateY(2px) scale(.975);box-shadow:0 0 18px rgba(200,235,255,.48),inset 0 3px 12px rgba(110,155,180,.45)!important}
+@keyframes venomSheen{0%,18%{transform:translateX(-65%) rotate(8deg)}65%,100%{transform:translateX(65%) rotate(8deg)}}
+@media(max-width:620px){.retro-btn{min-height:56px;padding:15px 19px;max-width:100%;font-size:10px;letter-spacing:.09em}}
+@media(prefers-reduced-motion:reduce){.retro-btn:before{animation:none}}
+/* Footer readability: strong ink-black text on light manga background */
+footer{color:#08090a!important;font-weight:800!important;text-shadow:0 1px 0 #fff,0 0 1px rgba(0,0,0,.18)}
+footer a{color:#000!important;font-weight:900!important;text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:3px}
+.luffy-quote{margin:20px auto 16px;max-width:760px;padding:16px 20px;border:2px solid #08090a;background:linear-gradient(110deg,#fff 0%,#e9e9e6 100%);box-shadow:5px 5px 0 #08090a;text-align:center;color:#08090a;font-weight:900;letter-spacing:.015em;line-height:1.6}
+.luffy-quote q{font-size:clamp(14px,3vw,20px);quotes:"“" "”"}.luffy-quote cite{display:block;margin-top:6px;font-size:10px;font-style:normal;letter-spacing:.2em;text-transform:uppercase;color:#333}
+@media(max-width:620px){.luffy-quote{margin:16px 3px 13px;padding:13px 12px;box-shadow:4px 4px 0 #08090a}.luffy-quote q{font-size:14px}}
+</style>
 </head>
-
 <body>
-<div class="page">
-
-  <header>
-    <a class="brand" href="home.html">
-      <span class="brand-mark">S</span>
-      SELVA
-    </a>
-
-    <span class="header-note">
-        INDEPENDENT DIGITAL STUDIO
-      </span>
-  </header>
-
-  <main>
-    <section class="hero">
-
-      <div class="hero-copy">
-        <div class="kicker">
-          Build in silence. Create with purpose.
-        </div>
-
-        <h1>
-          Made with
-          <br>
-          <span>intention.</span>
-        </h1>
-
-        <p class="intro">
-          A collection of independent digital creations. Explore each
-          project through its own dedicated website — designed, built
-          and released by SELVA.
-        </p>
-
-        <div class="hero-bottom">
-          <a class="primary" href="#projects">
-            Explore projects
-            <span>↘</span>
-          </a>
-
-          <span class="meta">
-              DESIGN · CODE · CREATE
-            </span>
-        </div>
-      </div>
-
-      <div class="visual">
-        <div class="halo"></div>
-
-        <video class="home-logo" autoplay muted loop playsinline preload="metadata" poster="assert/selvalogo.png" aria-label="Animated SELVA logo"><source src="assets/selva_logo.mp4" type="video/mp4"><img src="assert/selvalogo.png" alt="SELVA logo"></video>
-
-        <div class="visual-label">
-          SELVA / PERSONAL TECH BRAND
-        </div>
-      </div>
-
-    </section>
-
-    <section class="projects" id="projects">
-
-      <div class="section-head">
-        <div>
-          <div class="section-kicker">SELECTED WORK</div>
-          <h2>Independent projects</h2>
-        </div>
-
-        <div class="section-note">
-          Each project. Its own world.
-        </div>
-      </div>
-
-      <a
-              class="project"
-              href="https://selvarajann66.github.io/doodlejumpastro_web/"
-              target="_blank"
-              rel="noopener noreferrer"
-      >
-        <div class="project-left">
-          <div class="project-icon">✳</div>
-          <div>
-            <div class="project-type">GAME · PROJECT WEBSITE</div>
-            <div class="project-name">Doodle Jump Astro</div>
-            <div class="project-desc">Visit the original dedicated project website for Doodle Jump Astro.</div>
-          </div>
-        </div>
-        <span class="project-arrow">↗</span>
-      </a>
-      <br>
-
-      <a
-              class="project"
-              href="https://selvarajann66.github.io/doodlejumpastro-webgame/"
-              target="_blank"
-              rel="noopener noreferrer"
-      >
-        <div class="project-left">
-          <div class="project-icon">✦</div>
-          <div>
-            <div class="project-type">GAME · PLAY ONLINE</div>
-            <div class="project-name">Doodle Jump Astro — Web Game</div>
-            <div class="project-desc">Play the browser game directly online.</div>
-          </div>
-        </div>
-        <span class="project-arrow">↗</span>
-      </a>
-      <br>
-
-      <a
-              class="project"
-              href="https://selvarajann66.github.io/music-website/"
-              target="_blank"
-              rel="noopener noreferrer"
-      >
-        <div class="project-left">
-
-          <div class="project-icon">✳</div>
-
-          <div>
-            <div class="project-type">
-              MUSIC · PROJECT WEBSITE
-            </div>
-
-            <div class="project-name">
-              MUSIC
-            </div>
-
-            <div class="project-desc">
-              Visit the dedicated project website for MUSIC.
-            </div>
-          </div>
-
-        </div>
-
-        <span class="project-arrow">↗</span>
-      </a>
-      <br>
-
-      <a
-              class="project"
-              href="https://selvarajann66.github.io/personalvault_website/"
-              target="_blank"
-              rel="noopener noreferrer"
-      >
-        <div class="project-left">
-
-          <div class="project-icon">◆</div>
-
-          <div>
-            <div class="project-type">
-              SECURITY · PROJECT WEBSITE
-            </div>
-
-            <div class="project-name">
-              Personal Vault
-            </div>
-
-            <div class="project-desc">
-              Visit the dedicated website for Personal Vault.
-            </div>
-          </div>
-
-        </div>
-
-        <span class="project-arrow">↗</span>
-      </a>
-    </section>
-  </main>
-
-  <footer>
-    <span>© SELVA</span>
-    <span>BUILD IN SILENCE. CREATE WITH PURPOSE.</span>
-    <span>MADE INDEPENDENTLY</span>
-    <div class="footer-contact">
-  <strong>Developer: selvarajan.n</strong>
-  <span>E-mail: <a href="mailto:selvarajan.n1234@gmail.com">selvarajan.n1234@gmail.com</a></span>
+<div class="wrap">
+<header><div class="brandbar">
+<a class="logo" href="home.html"><span class="logo-mark">S</span> SELVA</a>
+<nav aria-label="Main navigation"><a href="#work">WORK</a><a href="#about">ABOUT</a><a href="#contact">CONTACT</a></nav>
+</div></header>
+<main>
+<section class="hero">
+<div class="kicker">★ WELCOME TO MY DIGITAL WORLD ★</div>
+<h1>MAKE IT <span>REAL!</span></h1>
+<p>Hey, welcome to SELVA — a one-person digital playground where ideas become websites, Android apps, games and fun experiments.</p>
+<div class="actions"><a class="retro-btn" href="#work">ENTER THE WORK ZONE ➜</a><a class="text-link" href="#about">Discover the studio ↓</a></div>
+<div class="stamp">EST. 2026 · MADE WITH ♥ IN INDIA</div>
+</section>
+<aside class="luffy-quote"><q>Until I die, I have infinite chances.</q><cite>— Monkey D. Luffy</cite></aside><div class="marquee" aria-label="SELVA digital studio"><span>✦ INDEPENDENT THINKING　★ DIGITAL CRAFT　✦ BIG IDEAS　★ BUILT FROM ZERO　✦ INDEPENDENT THINKING　★ DIGITAL CRAFT　</span></div>
+<section class="panel" id="work">
+<div class="section-head"><div><div class="tag">01 / PROJECT ARCHIVE</div><h2>THE WORK ZONE</h2></div><p>Pick a world and explore!</p></div>
+<div class="projects">
+<a class="project" href="https://selvarajann66.github.io/doodlejumpastro_web/" target="_blank" rel="noopener noreferrer"><div class="preview">★ ASTRO ★</div><small>GAME / PROJECT WEBSITE</small><h3>Doodle Jump Astro ↗</h3><p>A playful universe built around an endless climb.</p></a>
+<a class="project" href="https://selvarajann66.github.io/doodlejumpastro-webgame/" target="_blank" rel="noopener noreferrer"><div class="preview art-game">▶ PLAY ▶</div><small>GAME / PLAY ONLINE</small><h3>Astro Web Game ↗</h3><p>Jump in and play the browser game directly online.</p></a>
+<a class="project" href="https://selvarajann66.github.io/music-website/" target="_blank" rel="noopener noreferrer"><div class="preview art-music">♫ MUSIC ♫</div><small>MUSIC / PROJECT WEBSITE</small><h3>SELVA Music ↗</h3><p>A music experience for discovering and enjoying tracks.</p></a>
+<a class="project" href="https://selvarajann66.github.io/personalvault_website/" target="_blank" rel="noopener noreferrer"><div class="preview art-vault">▣ SAFE ▣</div><small>SECURITY / PROJECT WEBSITE</small><h3>Personal Vault ↗</h3><p>A private digital space built around simplicity and control.</p></a>
 </div>
-  </footer>
-
+</section>
+<section class="panel" id="about">
+<div class="tag">02 / ABOUT THE CREATOR</div><h2>THINK. BUILD. REPEAT.</h2>
+<p class="panel-intro">SELVA is an independent creative studio focused on making useful, playful and memorable digital experiences.</p>
+<div class="skills"><div class="skill"><b>WEB DESIGN</b><span>Responsive websites and interactive experiences.</span></div><div class="skill"><b>ANDROID</b><span>Useful mobile apps built with care.</span></div><div class="skill"><b>GAME DEV</b><span>Small worlds made to explore and play.</span></div></div>
+</section>
+<section class="panel">
+<div class="tag">03 / HOW IT HAPPENS</div><h2>IDEA → REALITY</h2>
+<div class="steps"><div class="step"><b>01 / DISCOVER</b><span>Find the idea.</span></div><div class="step"><b>02 / DESIGN</b><span>Shape the details.</span></div><div class="step"><b>03 / DEVELOP</b><span>Bring it alive.</span></div><div class="step"><b>04 / DELIVER</b><span>Share it with the world.</span></div></div>
+</section>
+<section class="panel contact" id="contact">
+<div class="tag">04 / YOUR TURN</div><h2>GOT AN IDEA?</h2><p>Let's build something awesome together.</p><a class="retro-btn" href="mailto:selvarajan.n1234@gmail.com?subject=Let's%20build%20something">SEND A MESSAGE ✉</a>
+</section>
+</main>
+<footer>© 2026 SELVA · BUILT INDEPENDENTLY<br>DEVELOPER · SELVARAJAN.N<br><a href="mailto:selvarajan.n1234@gmail.com">selvarajan.n1234@gmail.com</a></footer>
 </div>
 </body>
 </html>
